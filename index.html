@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Subscription Finder: what are you still paying for?</title><meta name="description" content="Finds repeating payments in your bank statement. Runs on your device. Nothing is uploaded.">
+<style>
+:root{--ink:#10243a;--soft:#53667a;--line:#d5dde6;--green:#0f7a55}*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;color:var(--ink);background:#eef2f6}
+main{max-width:820px;margin:auto;padding:44px 18px 60px}h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}.lead{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:36em}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}.box.over{outline:3px solid var(--green)}label.btn,button{display:inline-block;font:inherit;font-weight:650;padding:12px 20px;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}button{background:#fff;color:var(--ink)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+label,button:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.note{color:var(--soft);font-size:15px;margin:14px 0 0}
+#out{margin-top:22px}.total{font-size:clamp(38px,8vw,62px);font-weight:750;letter-spacing:-.02em;line-height:1.05;margin:0}.sub{color:var(--soft);margin:4px 0 18px}ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}li b{display:block;text-transform:capitalize}li small{color:var(--soft);font-size:15px}li .y{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:#a93a12!important}.off{opacity:.6}.err{color:#a93a12;font-weight:600}
+</style></head><body><main>
+<h1>What are you still paying for?</h1><p class="lead">Open your bank statement here to find the payments that repeat. It stays on your device: this page cannot send anything out.</p>
+<div class="box" id="drop"><div class="row"><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv"><label class="btn" for="file">Open a CSV statement</label><button id="sample" type="button">Try a sample</button></div><p class="note">Most banks let you download a CSV under Statements or Transactions. Use 3 months or more, or 13 months to catch yearly ones.</p></div>
+<div id="out" aria-live="polite"></div>
+<p class="note">It looks for payments that repeat on time, so check each one yourself. <a href="https://github.com/Chiemella/subscription-finder">See the code</a>. Made by Chiemela Builds.</p>
+</main><script src="find.js"></script><script src="sample.js"></script><script src="page.js"></script></body></html>
